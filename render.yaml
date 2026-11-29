@@ -1,10 +1,9 @@
 services:
   - type: web
     name: samriddhi-2026
-    runtime: node
+    runtime: static
     plan: free
-    region: singapore
     branch: main
     buildCommand: npm ci && npm run build
-    startCommand: npm start
+    staticPublishPath: ./out
     autoDeployTrigger: commit

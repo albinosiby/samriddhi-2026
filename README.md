@@ -20,5 +20,6 @@ Open http://localhost:3000.
 
 ```bash
 npm run build
-npm start
 ```
+
+The static export is written to `out/` for hosting on Render Static Site.
