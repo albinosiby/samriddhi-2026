@@ -1,0 +1,2 @@
+# Render service configuration is defined in render.yaml.
+# Render Blueprints discover render.yaml at the repository root.

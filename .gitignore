@@ -1,0 +1,24 @@
+# Dependencies
+/node_modules/
+
+# Next.js build output
+/.next/
+/out/
+/build/
+
+# Deployment tooling
+/.vercel/
+
+# Local browser-check artifacts
+/.playwright-cli/
+
+# Environment and local secrets
+.env*
+!.env.example
+
+# Logs and local caches
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tsbuildinfo
+.DS_Store
