@@ -134,7 +134,16 @@ export default function Home() {
       </section>
 
       <section id="experience" className="experience-section">
-        <div className="experience-photo" role="img" aria-label="A monstrance at an altar surrounded by candlelight and flowers during adoration" />
+        <div className="experience-photo">
+          <Image
+            className="experience-photo-image"
+            src="/adoration-altar.webp"
+            alt="A monstrance at an altar surrounded by candlelight and flowers during adoration"
+            fill
+            sizes="(max-width: 700px) 100vw, 50vw"
+            loading="lazy"
+          />
+        </div>
         <div className="experience-panel">
           <div className="section-kicker light"><span>02</span><span className="kicker-line" /> A GATHERING WITH ROOM TO BREATHE</div>
           <h2>Come for the<br />encounter.<br /><em>Stay for your people.</em></h2>
