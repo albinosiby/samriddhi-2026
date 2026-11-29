@@ -194,6 +194,34 @@ export default function Home() {
             <Image className="gallery-image" src="/forest-youth.jpg" alt="A group of young people hiking together through a forest" fill sizes="(max-width: 700px) 84vw, 58vw" />
             <figcaption><span>03 · THE JOURNEY</span><strong>Take the next step.</strong></figcaption>
           </figure>
+          <figure className="gallery-item">
+            <Image className="gallery-image" src="/stage-story-apple.webp" alt="Young performer on stage holding an apple beside a basket" fill sizes="(max-width: 700px) 92vw, 42vw" loading="lazy" />
+            <figcaption><span>04 · ON STAGE</span><strong>A scene to remember.</strong></figcaption>
+          </figure>
+          <figure className="gallery-item">
+            <Image className="gallery-image" src="/youth-awareness-performance.webp" alt="Clown performer making a stop gesture during an awareness skit" fill sizes="(max-width: 700px) 92vw, 42vw" loading="lazy" />
+            <figcaption><span>05 · USE YOUR VOICE</span><strong>Make the message heard.</strong></figcaption>
+          </figure>
+          <figure className="gallery-item">
+            <Image className="gallery-image" src="/community-laugh.webp" alt="Youth volunteer holding a playful directional sign at the event" fill sizes="(max-width: 700px) 92vw, 42vw" loading="lazy" />
+            <figcaption><span>06 · THE FUN</span><strong>Follow the laughter.</strong></figcaption>
+          </figure>
+          <figure className="gallery-item">
+            <Image className="gallery-image" src="/creative-performance.webp" alt="Two young women working together on a basket at the event" fill sizes="(max-width: 700px) 92vw, 42vw" loading="lazy" />
+            <figcaption><span>07 · TOGETHER</span><strong>Make something together.</strong></figcaption>
+          </figure>
+          <figure className="gallery-item">
+            <Image className="gallery-image" src="/community-stage-story.webp" alt="A youth cast performing a folk-inspired scene on stage" fill sizes="(max-width: 700px) 92vw, 42vw" loading="lazy" />
+            <figcaption><span>08 · PERFORMANCE</span><strong>Stories in motion.</strong></figcaption>
+          </figure>
+          <figure className="gallery-item">
+            <Image className="gallery-image" src="/youth-stage-moment.webp" alt="Young performer carrying an apple under stage lights" fill sizes="(max-width: 700px) 92vw, 42vw" loading="lazy" />
+            <figcaption><span>09 · ON STAGE</span><strong>A moment of wonder.</strong></figcaption>
+          </figure>
+          <figure className="gallery-item">
+            <Image className="gallery-image" src="/cultural-celebration.webp" alt="Young people performing together on a decorated stage" fill sizes="(max-width: 700px) 92vw, 42vw" loading="lazy" />
+            <figcaption><span>10 · CELEBRATION</span><strong>One stage, many stories.</strong></figcaption>
+          </figure>
         </div>
       </section>
 
