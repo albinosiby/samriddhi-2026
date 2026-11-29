@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowRight, ArrowUpRight, MoveUpRight, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, MapPin, MoveUpRight, Phone, Sparkles } from "lucide-react";
 
 const questions = [
   {
@@ -222,11 +222,11 @@ export default function Home() {
         </div>
         <div className="connect-side">
           <div className="connect-stamp"><Image className="jy-logo-mark" src="/jesus-youth-logo.png" alt="Jesus Youth logo" width={45} height={45} /><span className="connect-stamp-copy"><strong>JESUS YOUTH</strong><small>COORG · 2026</small></span></div>
-          <div className="info-row"><span>WHERE</span><p><a href="https://maps.google.com/?q=St.+Michael%27s+School+Auditorium+Madikeri" target="_blank" rel="noreferrer">St. Michael’s School Auditorium<br />Madikeri, Kodagu</a></p></div>
+          <div className="info-row"><span>WHERE</span><p><a href="https://maps.app.goo.gl/JcDpipWDyznzg13h9" target="_blank" rel="noreferrer">St. Michael’s School Auditorium<br />Madikeri, Kodagu</a></p></div>
           <div className="info-row"><span>WHEN</span><p>27–30 December 2026<br /><small>Four-day youth conference</small></p></div>
           <div className="info-row"><span>WHO</span><p>Ages 18–35<br /><small>Come as you are</small></p></div>
           <div className="info-row"><span>EXPECTED</span><p>300+ young people<br /><small>Gathering in faith and fellowship</small></p></div>
-          <div className="info-row"><span>CONTACT</span><p><a href="tel:+918277372791">Joy · Co-ordinator<br />82773 72791</a><br /><a href="tel:+918951472982">Asha · General Co-ordinator<br />89514 72982</a></p></div>
+          <div className="info-row"><span>CONTACT</span><p><strong>Joy · Co-ordinator</strong><a className="contact-phone" href="tel:+918277372791" aria-label="Call Joy at 82773 72791"><Phone size={12} aria-hidden="true" />82773 72791 <span>Call Joy</span></a><strong>Asha · General Co-ordinator</strong><a className="contact-phone" href="tel:+918951472982" aria-label="Call Asha at 89514 72982"><Phone size={12} aria-hidden="true" />89514 72982 <span>Call Asha</span></a></p></div>
           <div className="faq">
             <h3>A few quick things</h3>
             {questions.map((item, index) => <div className="faq-item" key={item.question}>
@@ -240,6 +240,7 @@ export default function Home() {
       <footer className="site-footer">
         <a className="brand footer-brand program-logo-link program-logo-link-kn" href="#home" aria-label="Samriddhi 2026 home"><Image className="program-logo" src="/samriddhi-logo-kn.png" alt="Samriddhi 2026 logo in Kannada" width={1032} height={676} /></a>
         <span className="footer-thought">GROW DEEPER. LIVE BRIGHTER. WALK TOGETHER.</span>
+        <a className="footer-directions" href="https://maps.app.goo.gl/JcDpipWDyznzg13h9" target="_blank" rel="noreferrer"><MapPin size={13} aria-hidden="true" /> GET DIRECTIONS <ArrowUpRight size={12} aria-hidden="true" /></a>
         <a className="back-top" href="#home">BACK TO TOP ↑</a>
         <span className="copyright">© 2026 JESUS YOUTH COORG</span>
       </footer>
