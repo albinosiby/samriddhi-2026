@@ -77,14 +77,14 @@ const questions = [
 
 export default function Home() {
   const [openQuestion, setOpenQuestion] = useState<number | null>(0);
-  const [openParticipantCard, setOpenParticipantCard] = useState<string | null>("travel");
+  const [openParticipantCard, setOpenParticipantCard] = useState<string | null>("fee");
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) return;
 
     const revealTargets = document.querySelectorAll<HTMLElement>(
-      ".section-kicker, .intro-grid, .value-strip, .experience-photo, .experience-panel, .outcomes-heading, .outcome-card, .speakers-heading, .speaker-card, .gallery-heading, .gallery-item, .participant-heading, .participant-deadline, .participant-card, .scripture-main, .scripture-youth, .connect-main, .connect-side",
+      ".section-kicker:not(.participant-kicker), .intro-grid, .value-strip, .experience-photo, .experience-panel, .outcomes-heading, .outcome-card, .speakers-heading, .speaker-card, .gallery-heading, .gallery-item, .scripture-main, .scripture-youth, .connect-main, .connect-side",
     );
     const groups = [".outcome-cards", ".speaker-grid", ".gallery-grid", ".participant-grid"];
     groups.forEach((selector) => {
@@ -215,6 +215,48 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="participant-guide" className="participant-section">
+        <div className="section-kicker participant-kicker"><span>✳</span><span className="kicker-line" /> PARTICIPANT GUIDE · PLAN YOUR STAY</div>
+        <div className="participant-heading">
+          <h2>Everything for<br /><em>your days in Coorg.</em></h2>
+          <p>Practical details for your Samriddhi stay. We’ll update this guide as the organizing team confirms more information.</p>
+        </div>
+        <div className="participant-deadline" role="status">
+          <span className="deadline-icon"><CalendarDays size={22} aria-hidden="true" /></span>
+          <div className="deadline-copy"><span>REGISTRATION DEADLINE · TENTATIVE</span><strong>10 December 2026</strong><small>Register early to help us plan your stay.</small></div>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDuj3-WSekabp9TADvA1TtWlCkdLX61NT8Rpl7mE8fVbFW3g/viewform?usp=publish-editor" target="_blank" rel="noreferrer">Register now <ArrowUpRight size={15} /></a>
+        </div>
+        <div className="participant-grid">
+          {participantInfo.map((card) => {
+            const Icon = card.icon;
+            const isOpen = openParticipantCard === card.id;
+            const panelId = `participant-panel-${card.id}`;
+            return (
+              <article className={`participant-card${isOpen ? " is-open" : ""}`} key={card.id}>
+                <button className="participant-card-trigger" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpenParticipantCard(isOpen ? null : card.id)}>
+                  <span className="participant-icon"><Icon size={20} aria-hidden="true" /></span>
+                  <span className="participant-card-label"><strong>{card.title}</strong><small>{card.summary}</small></span>
+                  <ChevronDown className="participant-chevron" size={18} aria-hidden="true" />
+                </button>
+                {isOpen && <div className="participant-card-body" id={panelId}>
+                  <ul>{card.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+                  {card.id === "travel" && <div className="participant-map-wrap">
+                    <iframe
+                      className="participant-map"
+                      src={venueMapEmbed}
+                      title="Map to St. Michael’s School Auditorium, Stuart Hill, Madikeri"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                    <a className="participant-directions" href={venueMapLink} target="_blank" rel="noreferrer"><MapPin size={15} aria-hidden="true" /> Open navigation in Google Maps <ArrowUpRight size={14} aria-hidden="true" /></a>
+                  </div>}
+                </div>}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
       <section id="outcomes" className="section outcomes-section">
         <div className="section-kicker"><span>03</span><span className="kicker-line" /> WHAT YOU TAKE WITH YOU</div>
         <div className="outcomes-heading"><h2>Let it change<br /><em>your ordinary.</em></h2><p>Some things don’t stay at the gathering.<br />They find their way into Monday morning.</p></div>
@@ -299,47 +341,7 @@ export default function Home() {
         </aside>
       </section>
 
-      <section id="participant-guide" className="participant-section">
-        <div className="section-kicker"><span>06</span><span className="kicker-line" /> PARTICIPANT GUIDE · PLAN YOUR STAY</div>
-        <div className="participant-heading">
-          <h2>Everything for<br /><em>your days in Coorg.</em></h2>
-          <p>Practical details for your Samriddhi stay. We’ll update this guide as the organizing team confirms more information.</p>
-        </div>
-        <div className="participant-deadline" role="status">
-          <span className="deadline-icon"><CalendarDays size={22} aria-hidden="true" /></span>
-          <div className="deadline-copy"><span>REGISTRATION DEADLINE · TENTATIVE</span><strong>10 December 2026</strong><small>Register early to help us plan your stay.</small></div>
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDuj3-WSekabp9TADvA1TtWlCkdLX61NT8Rpl7mE8fVbFW3g/viewform?usp=publish-editor" target="_blank" rel="noreferrer">Register now <ArrowUpRight size={15} /></a>
-        </div>
-        <div className="participant-grid">
-          {participantInfo.map((card) => {
-            const Icon = card.icon;
-            const isOpen = openParticipantCard === card.id;
-            const panelId = `participant-panel-${card.id}`;
-            return (
-              <article className={`participant-card${isOpen ? " is-open" : ""}`} key={card.id}>
-                <button className="participant-card-trigger" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpenParticipantCard(isOpen ? null : card.id)}>
-                  <span className="participant-icon"><Icon size={20} aria-hidden="true" /></span>
-                  <span className="participant-card-label"><strong>{card.title}</strong><small>{card.summary}</small></span>
-                  <ChevronDown className="participant-chevron" size={18} aria-hidden="true" />
-                </button>
-                {isOpen && <div className="participant-card-body" id={panelId}>
-                  <ul>{card.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
-                  {card.id === "travel" && <div className="participant-map-wrap">
-                    <iframe
-                      className="participant-map"
-                      src={venueMapEmbed}
-                      title="Map to St. Michael’s School Auditorium, Stuart Hill, Madikeri"
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                    />
-                    <a className="participant-directions" href={venueMapLink} target="_blank" rel="noreferrer"><MapPin size={15} aria-hidden="true" /> Open navigation in Google Maps <ArrowUpRight size={14} aria-hidden="true" /></a>
-                  </div>}
-                </div>}
-              </article>
-            );
-          })}
-        </div>
-      </section>
+
 
       <section id="connect" className="connect-section">
         <div className="connect-main">
