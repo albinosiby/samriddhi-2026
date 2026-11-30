@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowRight, ArrowUpRight, Backpack, BookOpen, CalendarDays, ChevronDown, CreditCard, MapPin, MoveUpRight, Phone, ShieldCheck, Sparkles, Utensils } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Backpack, BookOpen, CalendarDays, CreditCard, MapPin, MoveUpRight, Phone, ShieldCheck, Sparkles, Utensils } from "lucide-react";
 
 // Participant information: keep these details together for easy updates as plans are confirmed.
 const participantInfo = [
@@ -77,7 +77,6 @@ const questions = [
 
 export default function Home() {
   const [openQuestion, setOpenQuestion] = useState<number | null>(0);
-  const [openParticipantCard, setOpenParticipantCard] = useState<string | null>("fee");
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -229,16 +228,13 @@ export default function Home() {
         <div className="participant-grid">
           {participantInfo.map((card) => {
             const Icon = card.icon;
-            const isOpen = openParticipantCard === card.id;
-            const panelId = `participant-panel-${card.id}`;
             return (
-              <article className={`participant-card${isOpen ? " is-open" : ""}`} key={card.id}>
-                <button className="participant-card-trigger" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpenParticipantCard(isOpen ? null : card.id)}>
+              <article className="participant-card" key={card.id}>
+                <div className="participant-card-heading">
                   <span className="participant-icon"><Icon size={20} aria-hidden="true" /></span>
                   <span className="participant-card-label"><strong>{card.title}</strong><small>{card.summary}</small></span>
-                  <ChevronDown className="participant-chevron" size={18} aria-hidden="true" />
-                </button>
-                {isOpen && <div className="participant-card-body" id={panelId}>
+                </div>
+                <div className="participant-card-body">
                   <ul>{card.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
                   {card.id === "travel" && <div className="participant-map-wrap">
                     <iframe
@@ -250,7 +246,7 @@ export default function Home() {
                     />
                     <a className="participant-directions" href={venueMapLink} target="_blank" rel="noreferrer"><MapPin size={15} aria-hidden="true" /> Open navigation in Google Maps <ArrowUpRight size={14} aria-hidden="true" /></a>
                   </div>}
-                </div>}
+                </div>
               </article>
             );
           })}

@@ -116,16 +116,13 @@ a{color:inherit;text-decoration:none}button{font:inherit}
 .participant-deadline>a,.participant-directions{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--forest);font-size:10px;font-weight:700;letter-spacing:.3px;border-bottom:1px solid #65734a66;padding:8px 0}
 .participant-deadline>a:hover,.participant-directions:hover{color:#d96a44}
 .participant-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
-.participant-card{background:#fff;border:1px solid #e7e4d9;transition:border-color .2s,box-shadow .2s}
-.participant-card.is-open{border-color:#c5d092;box-shadow:0 10px 25px #273a1d0b}
-.participant-card-trigger{width:100%;min-height:88px;display:flex;align-items:center;gap:14px;padding:16px 18px;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
+.participant-card{background:#fff;border:1px solid #e7e4d9;border-radius:8px;box-shadow:0 8px 24px #273a1d0b;overflow:hidden}
+.participant-card-heading{min-height:88px;display:flex;align-items:center;gap:14px;padding:16px 18px}
 .participant-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;background:#edf0dc;color:#516342;border-radius:50%}
 .participant-card-label{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
 .participant-card-label strong{font-family:var(--serif);font-size:19px;line-height:1.2;font-weight:600}
 .participant-card-label small{font-size:12px;line-height:1.45;color:#74796c}
-.participant-chevron{flex:0 0 auto;color:#788165;transition:transform .2s}
-.participant-card.is-open .participant-chevron{transform:rotate(180deg)}
-.participant-card-body{padding:0 19px 18px 74px;animation:rise .24s ease both}
+.participant-card-body{padding:0 19px 18px 74px}
 .participant-card-body ul{padding:0 0 0 15px;margin:0;color:#465044;font-size:14px;line-height:1.75}
 .participant-card-body li{padding:0 0 7px 2px}
 .participant-map-wrap{margin-top:9px}
@@ -134,20 +131,19 @@ a{color:inherit;text-decoration:none}button{font:inherit}
 .button-guide{background:var(--lime);color:var(--forest)}
 .button-guide:hover{background:#e8f0bd}
 @media(max-width:950px){.participant-section{padding-left:9%;padding-right:9%}}
-@media(max-width:700px){.participant-section{padding:70px 7% 76px}.participant-heading{display:block;margin:30px 0 25px}.participant-heading h2{font-size:clamp(43px,10.5vw,62px);letter-spacing:-2.5px}.participant-heading>p{font-size:14px;margin:14px 0 0}.participant-deadline{grid-template-columns:40px 1fr;gap:11px;padding:15px 14px;margin-bottom:12px}.deadline-icon{width:38px;height:38px}.deadline-copy strong{font-size:20px}.deadline-copy small{font-size:11px}.participant-deadline>a{grid-column:2;justify-self:start;padding:5px 0 3px}.participant-grid{grid-template-columns:1fr;gap:10px}.participant-card-trigger{min-height:82px;padding:14px 13px;gap:11px}.participant-icon{width:38px;height:38px;flex-basis:38px}.participant-card-label strong{font-size:18px}.participant-card-body{padding:0 14px 16px 62px}.participant-card-body ul{font-size:14px}.participant-map{height:210px}.hero-actions{row-gap:12px}}
+@media(max-width:700px){.participant-section{padding:70px 7% 76px}.participant-heading{display:block;margin:30px 0 25px}.participant-heading h2{font-size:clamp(43px,10.5vw,62px);letter-spacing:-2.5px}.participant-heading>p{font-size:14px;margin:14px 0 0}.participant-deadline{grid-template-columns:40px 1fr;gap:11px;padding:15px 14px;margin-bottom:12px}.deadline-icon{width:38px;height:38px}.deadline-copy strong{font-size:20px}.deadline-copy small{font-size:11px}.participant-deadline>a{grid-column:2;justify-self:start;padding:5px 0 3px}.participant-grid{grid-template-columns:1fr;gap:12px}.participant-card-heading{min-height:0;padding:15px 14px 11px;gap:11px}.participant-icon{width:40px;height:40px;flex-basis:40px}.participant-card-label strong{font-size:19px}.participant-card-body{padding:0 16px 16px 65px}.participant-card-body ul{font-size:14px}.participant-map{height:210px}.hero-actions{row-gap:12px}}
 
 .participant-deadline{box-shadow:0 8px 24px #273a1d12}
-.participant-card-trigger:focus-visible,.participant-deadline>a:focus-visible,.participant-directions:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-@media(max-width:700px){.participant-section{padding-left:6%;padding-right:6%}.participant-deadline{gap:10px}.participant-card-trigger{min-height:86px}.participant-card-label small{font-size:12px}.participant-map{height:230px}}
-
-/* Hero actions: a coordinated, accessible button set. */
-.hero-actions{gap:12px}
-.hero-actions .button{min-width:180px;min-height:60px;justify-content:space-between;gap:12px;padding:12px 15px;border:1px solid #ffffff52;border-radius:11px;box-shadow:0 9px 26px #06150f33;transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease}
-.hero-actions .button svg{flex:0 0 auto;box-sizing:content-box;padding:6px;border-radius:50%;background:#10281f14}
-.hero-actions .button:hover{transform:translateY(-3px);box-shadow:0 14px 30px #06150f4a}
-.hero-actions .button-cream{border-color:#fff9}
-.hero-actions .button-orange{border-color:#ffad8e}
-.hero-actions .button-guide{border-color:#eff8ce}
-.hero-actions .button-guide:hover{background:#e8f0bd}
+.participant-deadline>a:focus-visible,.participant-directions:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media(max-width:700px){.participant-section{padding-left:6%;padding-right:6%}.participant-deadline{gap:10px}.participant-card-label small{font-size:12px}.participant-map{height:230px}.hero-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:min(100%,320px)}.hero-actions .button{width:100%;font-size:14px;padding:15px 17px}}
+.hero-actions .button{font-size:14px}
 .hero-actions .button:focus-visible{outline:3px solid #fff;outline-offset:4px}
-@media(max-width:700px){.hero-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:min(100%,320px)}.hero-actions .button{width:100%;min-height:54px}}
+@media(max-width:700px){.has-scroll-motion [data-scroll-reveal]{opacity:1;transform:none;transition:none;will-change:auto}}
+
+/* Give the hero actions a clearer hierarchy while keeping the square Samriddhi style. */
+.hero-actions{gap:14px}
+.hero-actions .button{min-height:56px;padding:15px 18px;border-radius:12px;gap:12px;font-size:15px;box-shadow:0 3px 0 #07181155;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.hero-actions .button:hover{transform:translateY(-2px);box-shadow:0 5px 0 #07181155}
+.hero-actions .button:active{transform:translateY(1px);box-shadow:0 1px 0 #07181155}
+@media(max-width:700px){.hero-content{margin-top:clamp(24px,7svh,56px)}.hero-actions{width:min(100%,280px);flex-direction:column;align-items:stretch;gap:10px}.hero-actions .button{width:100%;min-height:54px;justify-content:space-between}.hero-note,.scroll-cue{display:none}}
+@media(max-width:700px) and (max-height:720px){.hero-content{margin-top:32px}.hero h1{margin:24px 0 16px}.hero-actions{margin-top:20px}}
