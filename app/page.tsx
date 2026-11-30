@@ -2,7 +2,63 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowRight, ArrowUpRight, MapPin, MoveUpRight, Phone, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Backpack, BookOpen, CalendarDays, ChevronDown, CreditCard, MapPin, MoveUpRight, Phone, ShieldCheck, Sparkles, Utensils } from "lucide-react";
+
+// Participant information: keep these details together for easy updates as plans are confirmed.
+const participantInfo = [
+  {
+    id: "fee",
+    title: "Registration fee",
+    summary: "₹1,000 per participant",
+    icon: CreditCard,
+    details: ["Pay by cash, spot payment, UPI, or bank transfer.", "Partial payment facility is available.", "UPI IDs and bank-transfer instructions will be shared once confirmed."],
+  },
+  {
+    id: "deadline",
+    title: "Registration deadline",
+    summary: "Tentatively 10 December 2026",
+    icon: CalendarDays,
+    details: ["The deadline is tentative and may be updated by the organizers.", "Register early so the team can plan accommodation and meals."],
+  },
+  {
+    id: "safety",
+    title: "Accommodation & safety",
+    summary: "Separate accommodation for boys and girls",
+    icon: ShieldCheck,
+    details: ["Boys and girls will have separate accommodation.", "Same-gender volunteers and responsible security elders will supervise."],
+  },
+  {
+    id: "food",
+    title: "Food & meals",
+    summary: "Vegetarian and non-vegetarian options",
+    icon: Utensils,
+    details: ["Vegetarian and non-vegetarian meal options will be available.", "Enjoy a mix of Kodagu and Kerala-style cuisine."],
+  },
+  {
+    id: "travel",
+    title: "Transportation & directions",
+    summary: "Stuart Hill, Madikeri · Pin 571201",
+    icon: MapPin,
+    details: ["Venue: St. Michael’s School Auditorium, Stuart Hill, Madikeri – 571201.", "From KSRTC Madikeri Bus Stand: about 7 minutes by vehicle or 16–18 minutes on foot.", "From Madikeri Private Bus Station: take an auto-rickshaw or cab towards Stuart Hill and GT Circle."],
+  },
+  {
+    id: "packing",
+    title: "Things to bring",
+    summary: "A few essentials for four days in Madikeri",
+    icon: Backpack,
+    details: ["Bible, pen, and notebook.", "Toiletries and enough clothes for four days.", "Ethnic or traditional wear.", "Warm layers for chilly weather: sweaters, comforter or blanket, cap, and hand gloves."],
+  },
+  {
+    id: "contacts",
+    title: "Organiser & emergency contacts",
+    summary: "Official assistance details coming soon",
+    icon: Phone,
+    details: ["Official contact details and emergency assistance numbers will be shared via WhatsApp soon."],
+  },
+];
+
+const venueMapLink = "https://maps.app.goo.gl/JcDpipWDyznzg13h9";
+const venueMapEmbed = "https://www.google.com/maps?q=St.%20Michael%27s%20School%20Auditorium%2C%20Stuart%20Hill%2C%20Madikeri%20571201&output=embed";
 
 const questions = [
   {
@@ -21,15 +77,16 @@ const questions = [
 
 export default function Home() {
   const [openQuestion, setOpenQuestion] = useState<number | null>(0);
+  const [openParticipantCard, setOpenParticipantCard] = useState<string | null>("travel");
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reducedMotion) return;
 
     const revealTargets = document.querySelectorAll<HTMLElement>(
-      ".section-kicker, .intro-grid, .value-strip, .experience-photo, .experience-panel, .outcomes-heading, .outcome-card, .speakers-heading, .speaker-card, .gallery-heading, .gallery-item, .scripture-main, .scripture-youth, .connect-main, .connect-side",
+      ".section-kicker, .intro-grid, .value-strip, .experience-photo, .experience-panel, .outcomes-heading, .outcome-card, .speakers-heading, .speaker-card, .gallery-heading, .gallery-item, .participant-heading, .participant-deadline, .participant-card, .scripture-main, .scripture-youth, .connect-main, .connect-side",
     );
-    const groups = [".outcome-cards", ".speaker-grid", ".gallery-grid"];
+    const groups = [".outcome-cards", ".speaker-grid", ".gallery-grid", ".participant-grid"];
     groups.forEach((selector) => {
       document.querySelectorAll(selector).forEach((group) => {
         Array.from(group.children).forEach((item, index) => {
@@ -102,6 +159,7 @@ export default function Home() {
           <div className="hero-actions">
             <a className="button button-cream" href="#about">Discover Samriddhi <ArrowRight size={17} /></a>
             <a className="button button-orange" href="https://docs.google.com/forms/d/e/1FAIpQLSfDuj3-WSekabp9TADvA1TtWlCkdLX61NT8Rpl7mE8fVbFW3g/viewform?usp=publish-editor" target="_blank" rel="noreferrer">Register now <ArrowUpRight size={16} /></a>
+            <a className="button button-guide" href="#participant-guide"><BookOpen size={16} /> Participant Guide <ArrowDown size={14} /></a>
           </div>
         </div>
         <div className="hero-note"><span className="note-star">✳</span><span>Praise loud.<br />Live bright.</span></div>
@@ -241,9 +299,51 @@ export default function Home() {
         </aside>
       </section>
 
+      <section id="participant-guide" className="participant-section">
+        <div className="section-kicker"><span>06</span><span className="kicker-line" /> PARTICIPANT GUIDE · PLAN YOUR STAY</div>
+        <div className="participant-heading">
+          <h2>Everything for<br /><em>your days in Coorg.</em></h2>
+          <p>Practical details for your Samriddhi stay. We’ll update this guide as the organizing team confirms more information.</p>
+        </div>
+        <div className="participant-deadline" role="status">
+          <span className="deadline-icon"><CalendarDays size={22} aria-hidden="true" /></span>
+          <div className="deadline-copy"><span>REGISTRATION DEADLINE · TENTATIVE</span><strong>10 December 2026</strong><small>Register early to help us plan your stay.</small></div>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDuj3-WSekabp9TADvA1TtWlCkdLX61NT8Rpl7mE8fVbFW3g/viewform?usp=publish-editor" target="_blank" rel="noreferrer">Register now <ArrowUpRight size={15} /></a>
+        </div>
+        <div className="participant-grid">
+          {participantInfo.map((card) => {
+            const Icon = card.icon;
+            const isOpen = openParticipantCard === card.id;
+            const panelId = `participant-panel-${card.id}`;
+            return (
+              <article className={`participant-card${isOpen ? " is-open" : ""}`} key={card.id}>
+                <button className="participant-card-trigger" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpenParticipantCard(isOpen ? null : card.id)}>
+                  <span className="participant-icon"><Icon size={20} aria-hidden="true" /></span>
+                  <span className="participant-card-label"><strong>{card.title}</strong><small>{card.summary}</small></span>
+                  <ChevronDown className="participant-chevron" size={18} aria-hidden="true" />
+                </button>
+                {isOpen && <div className="participant-card-body" id={panelId}>
+                  <ul>{card.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+                  {card.id === "travel" && <div className="participant-map-wrap">
+                    <iframe
+                      className="participant-map"
+                      src={venueMapEmbed}
+                      title="Map to St. Michael’s School Auditorium, Stuart Hill, Madikeri"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                    <a className="participant-directions" href={venueMapLink} target="_blank" rel="noreferrer"><MapPin size={15} aria-hidden="true" /> Open navigation in Google Maps <ArrowUpRight size={14} aria-hidden="true" /></a>
+                  </div>}
+                </div>}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
       <section id="connect" className="connect-section">
         <div className="connect-main">
-          <div className="section-kicker light"><span>06</span><span className="kicker-line" /> YOUR NEXT STEP</div>
+          <div className="section-kicker light"><span>07</span><span className="kicker-line" /> YOUR NEXT STEP</div>
           <h2>We saved<br />you <em>a place.</em></h2>
           <p>Join 300+ young people expected in Madikeri for four days of faith, fellowship, and renewal. Register for Samriddhi 2026 and reserve your place.</p>
           <a className="button button-orange" href="https://docs.google.com/forms/d/e/1FAIpQLSfDuj3-WSekabp9TADvA1TtWlCkdLX61NT8Rpl7mE8fVbFW3g/viewform?usp=publish-editor" target="_blank" rel="noreferrer">Register for Samriddhi <MoveUpRight size={17} /></a>

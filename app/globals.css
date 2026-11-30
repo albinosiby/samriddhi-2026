@@ -101,3 +101,37 @@ a{color:inherit;text-decoration:none}button{font:inherit}
 
 .gallery-grid{grid-auto-rows:210px}
 @media(max-width:700px){.gallery-grid{grid-auto-rows:auto}}
+
+.participant-section{padding:102px 13.3% 112px;background:#f7f5ee;color:var(--ink)}
+.participant-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin:37px 0 34px}
+.participant-heading h2{font-size:clamp(44px,5.5vw,68px);font-weight:500;letter-spacing:-3.2px;line-height:1.05;margin:0}
+.participant-heading h2 em{font-family:var(--serif);font-weight:500;color:var(--forest)}
+.participant-heading>p{font-family:var(--serif);font-size:15px;line-height:1.65;color:#72766c;max-width:330px;margin:0 1% 5px 0}
+.participant-deadline{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:16px;background:#e5edbd;border:1px solid #d4dfa1;padding:18px 23px;margin:0 0 15px}
+.deadline-icon{display:grid;place-items:center;width:42px;height:42px;background:#fff9;border-radius:50%;color:var(--forest)}
+.deadline-copy{display:flex;flex-direction:column;gap:3px}
+.deadline-copy>span{font-size:8px;letter-spacing:1.4px;font-weight:700;color:#596340}
+.deadline-copy strong{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.2;color:#24372b}
+.deadline-copy small{font-size:10px;color:#5f6658}
+.participant-deadline>a,.participant-directions{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--forest);font-size:10px;font-weight:700;letter-spacing:.3px;border-bottom:1px solid #65734a66;padding:8px 0}
+.participant-deadline>a:hover,.participant-directions:hover{color:#d96a44}
+.participant-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+.participant-card{background:#fff;border:1px solid #e7e4d9;transition:border-color .2s,box-shadow .2s}
+.participant-card.is-open{border-color:#c5d092;box-shadow:0 10px 25px #273a1d0b}
+.participant-card-trigger{width:100%;min-height:88px;display:flex;align-items:center;gap:14px;padding:16px 18px;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
+.participant-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;background:#edf0dc;color:#516342;border-radius:50%}
+.participant-card-label{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.participant-card-label strong{font-family:var(--serif);font-size:17px;line-height:1.2;font-weight:600}
+.participant-card-label small{font-size:9px;line-height:1.45;color:#74796c}
+.participant-chevron{flex:0 0 auto;color:#788165;transition:transform .2s}
+.participant-card.is-open .participant-chevron{transform:rotate(180deg)}
+.participant-card-body{padding:0 19px 18px 74px;animation:rise .24s ease both}
+.participant-card-body ul{padding:0 0 0 15px;margin:0;color:#555d50;font-size:10px;line-height:1.7}
+.participant-card-body li{padding:0 0 7px 2px}
+.participant-map-wrap{margin-top:9px}
+.participant-map{display:block;width:100%;height:220px;border:0;background:#e8e6dc}
+.participant-directions{margin-top:7px;font-size:9px}
+.button-guide{background:var(--lime);color:var(--forest)}
+.button-guide:hover{background:#e8f0bd}
+@media(max-width:950px){.participant-section{padding-left:9%;padding-right:9%}}
+@media(max-width:700px){.participant-section{padding:76px 8% 82px}.participant-heading{display:block;margin:30px 0 25px}.participant-heading h2{font-size:clamp(43px,10.5vw,62px);letter-spacing:-2.5px}.participant-heading>p{font-size:14px;margin:14px 0 0}.participant-deadline{grid-template-columns:40px 1fr;gap:11px;padding:15px 14px;margin-bottom:12px}.deadline-icon{width:38px;height:38px}.deadline-copy strong{font-size:20px}.deadline-copy small{font-size:9px}.participant-deadline>a{grid-column:2;justify-self:start;padding:5px 0 3px}.participant-grid{grid-template-columns:1fr;gap:10px}.participant-card-trigger{min-height:82px;padding:14px 13px;gap:11px}.participant-icon{width:38px;height:38px;flex-basis:38px}.participant-card-label strong{font-size:16px}.participant-card-body{padding:0 14px 16px 62px}.participant-card-body ul{font-size:10px}.participant-map{height:210px}.hero-actions{row-gap:12px}}
