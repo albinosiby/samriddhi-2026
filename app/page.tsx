@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowRight, ArrowUpRight, Backpack, BookOpen, CalendarDays, CreditCard, MapPin, MoveUpRight, Phone, ShieldCheck, Sparkles, Utensils } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Backpack, CalendarDays, CreditCard, MapPin, MoveUpRight, Phone, ShieldCheck, Sparkles, Utensils } from "lucide-react";
 
 // Participant information: keep these details together for easy updates as plans are confirmed.
 const participantInfo = [
@@ -156,9 +156,8 @@ export default function Home() {
           <p className="hero-description">Live worship, heartfelt adoration, and the joy of finding your people.</p>
           <p className="hero-kannada" lang="kn">ನಂಬಿಕೆಯಲ್ಲಿ ಬೆಳೆದು, ಸ್ನೇಹದಲ್ಲಿ ಒಂದಾಗಿ, ಹೊಸ ಕನಸುಗಳೊಂದಿಗೆ ಮುಂದೆ ಸಾಗೋಣ.</p>
           <div className="hero-actions">
-            <a className="button button-cream" href="#about">Discover Samriddhi <ArrowRight size={17} /></a>
-            <a className="button button-orange" href="https://docs.google.com/forms/d/e/1FAIpQLSfDuj3-WSekabp9TADvA1TtWlCkdLX61NT8Rpl7mE8fVbFW3g/viewform?usp=publish-editor" target="_blank" rel="noreferrer">Register now <ArrowUpRight size={16} /></a>
-            <a className="button button-guide" href="#participant-guide"><BookOpen size={16} /> Participant Guide <ArrowDown size={14} /></a>
+            <a className="button button-register" href="https://docs.google.com/forms/d/e/1FAIpQLSfDuj3-WSekabp9TADvA1TtWlCkdLX61NT8Rpl7mE8fVbFW3g/viewform?usp=publish-editor" target="_blank" rel="noreferrer"><span>Register now</span> <ArrowRight size={18} /></a>
+            <a className="button button-explore" href="#about"><span>Explore the meet</span> <ArrowDown size={18} /></a>
           </div>
         </div>
         <div className="hero-note"><span className="note-star">✳</span><span>Praise loud.<br />Live bright.</span></div>
